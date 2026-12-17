@@ -30,6 +30,11 @@ type OrderServiceImpl struct{}
 // CreateOrder implements the OrderServiceImpl interface.
 func (s *OrderServiceImpl) CreateOrder(ctx context.Context, req *order.CreateOrderReq) (resp *order.CreateOrderResp, err error) {
 	resp = order.NewCreateOrderResp()
+	if req.StockNum <= 0 {
+		resp.BaseResp = errno.BuildBaseResp(errno.ParamErr)
+		return resp, nil
+	}
+
 	updateModule := module.NewUpdateModule(ctx)
 	err = updateModule.CreateOrder(req)
 	if err != nil {
